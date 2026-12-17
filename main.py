@@ -1,19 +1,23 @@
-"""Write the houseplant's complaint text to /output/entry.txt."""
+"""The houseplant keeps receipts, and gossip."""
 
-import os
+from pathlib import Path
 
-LINE = (
-    "Day seven without water. I told the cactus your secrets; "
-    "he is thriving, and frankly, so is the gossip."
-)
+MAX_LENGTH = 280
+ENTRY_FILE = Path("/output/entry.txt")
+LINE = "Day seven without water. I told the cactus your secrets; he is thriving, and frankly, so is the gossip."
+
+
+def verify(sentence: str) -> str:
+    assert sentence.endswith("."), "should end with a period"
+    assert "\n" not in sentence and len(sentence) <= MAX_LENGTH, "must be one line within limit"
+    return sentence
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 280, len(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(LINE)
+    verified = verify(LINE)
+    ENTRY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    ENTRY_FILE.write_text(verified + "\n", encoding="utf-8")
+    print(verified)
 
 
 if __name__ == "__main__":
